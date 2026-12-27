@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Student mental health score</title>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Figtree:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>Student mental health score</h1>
+    <p>Describe a typical day and get the model's prediction.</p>
+    <div class="day">
+      <div class="bar" id="dayBar" aria-hidden="true"><i class="sleep"></i><i class="study"></i><i class="social"></i><i class="active"></i></div>
+      <p id="dayText"></p>
+    </div>
+  </header>
+
+  <main>
+    <form id="form" novalidate>
+      <section class="group">
+        <h2>About you</h2>
+        <div class="grid">
+        <div class="field" data-field="age">
+          <label for="age">Age</label>
+          <input id="age" name="age" type="number" min="10" max="100" step="1" value="21" inputmode="decimal">
+          <p class="error" id="age-error"></p>
+        </div>
+        <div class="field" data-field="country">
+          <label for="country">Country</label>
+          <select id="country" name="country"><option value="">Choose one</option><option>India</option><option>USA</option><option>Canada</option><option>Australia</option><option>UK</option><option>Germany</option><option>Mexico</option><option>Turkey</option><option>France</option><option>Other</option></select>
+          <p class="error" id="country-error"></p>
+        </div>
+        <fieldset class="field wide" data-field="gender">
+          <legend>Gender</legend>
+          <div class="segments"><label><input type="radio" name="gender" value="Male"><span>Male</span></label><label><input type="radio" name="gender" value="Female"><span>Female</span></label></div>
+          <p class="error" id="gender-error"></p>
+        </fieldset>
+        <fieldset class="field wide" data-field="academic_level">
+          <legend>Academic level</legend>
+          <div class="segments"><label><input type="radio" name="academic_level" value="High School"><span>High School</span></label><label><input type="radio" name="academic_level" value="Undergraduate"><span>Undergraduate</span></label><label><input type="radio" name="academic_level" value="Graduate"><span>Graduate</span></label></div>
+          <p class="error" id="academic_level-error"></p>
+        </fieldset>
+        </div>
+      </section>
+      <section class="group">
+        <h2>Social media</h2>
+        <div class="grid">
+        <div class="field" data-field="most_used_platform">
+          <label for="most_used_platform">Most used platform</label>
+          <select id="most_used_platform" name="most_used_platform"><option value="">Choose one</option><option>Facebook</option><option>Instagram</option><option>KakaoTalk</option><option>LINE</option><option>LinkedIn</option><option>Snapchat</option><option>TikTok</option><option>Twitter</option><option>VKontakte</option><option>WeChat</option><option>WhatsApp</option><option>YouTube</option></select>
+          <p class="error" id="most_used_platform-error"></p>
+        </div>
+        <div class="field" data-field="purpose_of_use">
+          <label for="purpose_of_use">Main purpose</label>
+          <select id="purpose_of_use" name="purpose_of_use"><option value="">Choose one</option><option>Education</option><option>Entertainment</option><option>Networking</option><option>News</option></select>
+          <p class="error" id="purpose_of_use-error"></p>
+        </div>
+        <div class="field" data-field="avg_daily_usage_hours">
+          <label for="avg_daily_usage_hours">Daily usage (hours)</label>
+          <input id="avg_daily_usage_hours" name="avg_daily_usage_hours" type="number" min="0" max="24" step="0.1" value="4" inputmode="decimal">
+          <p class="error" id="avg_daily_usage_hours-error"></p>
+        </div>
+        <div class="field" data-field="daily_unlocks">
+          <label for="daily_unlocks">Phone unlocks per day</label>
+          <input id="daily_unlocks" name="daily_unlocks" type="number" min="0" step="1" value="80" inputmode="decimal">
+          <p class="error" id="daily_unlocks-error"></p>
+        </div>
+        </div>
+      </section>
+      <section class="group">
+        <h2>Daily routine</h2>
+        <div class="grid">
+        <div class="field" data-field="study_hours">
+          <label for="study_hours">Study hours per day</label>
+          <input id="study_hours" name="study_hours" type="number" min="0" max="24" step="0.1" value="4" inputmode="decimal">
+          <p class="error" id="study_hours-error"></p>
+        </div>
+        <div class="field" data-field="physical_activity_hours">
+          <label for="physical_activity_hours">Physical activity (hours)</label>
+          <input id="physical_activity_hours" name="physical_activity_hours" type="number" min="0" max="24" step="0.1" value="1" inputmode="decimal">
+          <p class="error" id="physical_activity_hours-error"></p>
+        </div>
+        <div class="field" data-field="sleep_hours_per_night">
+          <label for="sleep_hours_per_night">Sleep per night (hours)</label>
+          <input id="sleep_hours_per_night" name="sleep_hours_per_night" type="number" min="0" max="24" step="0.1" value="7" inputmode="decimal">
+          <p class="error" id="sleep_hours_per_night-error"></p>
+        </div>
+        <fieldset class="field wide" data-field="stress_level">
+          <legend>Stress level</legend>
+          <div class="segments"><label><input type="radio" name="stress_level" value="Low"><span>Low</span></label><label><input type="radio" name="stress_level" value="Medium"><span>Medium</span></label><label><input type="radio" name="stress_level" value="High"><span>High</span></label><label><input type="radio" name="stress_level" value="Very High"><span>Very High</span></label></div>
+          <p class="error" id="stress_level-error"></p>
+        </fieldset>
+        </div>
+      </section>
+      <button type="submit" id="submit">Predict score</button>
+    </form>
+
+    <aside class="result" id="result" aria-live="polite" data-state="empty">
+      <div class="view empty">
+        <h2>Your score appears here</h2>
+        <p>Fill in the form, then select Predict score.</p>
+      </div>
+      <div class="view loading">
+        <div class="spinner"></div>
+        <p>Predicting your score…</p>
+      </div>
+      <div class="view success">
+        <h2>Predicted score</h2>
+        <div class="gauge" id="gauge"><strong id="score"></strong><span>out of 10</span></div>
+        <p id="stale" hidden>You changed the form. Predict again to update.</p>
+        <p>This is a model estimate, not a diagnosis. If you're struggling, talk to a counsellor or someone you trust.</p>
+      </div>
+      <div class="view failed">
+        <h2>Prediction failed</h2>
+        <p id="message"></p>
+      </div>
+    </aside>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>
